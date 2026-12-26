@@ -1,0 +1,93 @@
+:root {
+  --blue: #1f3fbf;
+  --navy: #101a45;
+  --lime: #d7f24a;
+  --sky: #e8eeff;
+  --white: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
+
+body {
+  font: 1.075rem/1.6 Barlow, Arial, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+}
+
+h1, h2, h3, .logo {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  line-height: 1.05;
+}
+h1 { font-size: clamp(3rem, 10vw, 6.5rem); }
+h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.6rem; }
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #e8590c; outline-offset: 3px; }
+ul { list-style: none; }
+
+.wrap { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+
+/* Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 3px solid var(--navy);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 0.9rem 0;
+}
+nav ul { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.logo { font-size: 1.9rem; text-decoration: none; }
+
+/* Hero */
+.hero { background: var(--blue); color: var(--white); text-align: center; padding: 5rem 0; }
+.hero p { font-size: 1.3rem; max-width: 34rem; margin: 1.25rem auto 2rem; }
+.button {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--navy);
+  padding: 0.9rem 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--navy);
+}
+.button:hover { background: var(--white); }
+
+/* Sections */
+section.block { padding: 4.5rem 0; }
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--navy);
+}
+.price { font-weight: 600; color: var(--blue); }
+.about { background: var(--sky); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+/* Footer */
+footer { background: var(--navy); color: var(--white); padding: 3rem 0; }
+footer .wrap, footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Mobile */
+@media (max-width: 44rem) {
+  .split { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero { padding: 3.5rem 0; }
+}
